@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function GrowSection() {
   return (
     <section
-      className="relative pt-24 pb-12 lg:py-0 lg:h-screen lg:min-h-[720px] lg:max-h-[820px] flex flex-col justify-between overflow-hidden select-none"
+      className="relative pt-24 pb-0 lg:py-0 lg:h-screen lg:min-h-[720px] lg:max-h-[820px] flex flex-col justify-between overflow-hidden select-none"
       style={{
         background: "linear-gradient(135deg, #FCFDFF 0%, #DCFEFF 100%)",
       }}
@@ -42,10 +42,10 @@ export default function GrowSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center lg:items-end w-full h-auto lg:h-[calc(100%-120px)] mt-4">
           
           {/* Left Column: Offset Cards (span 7) - Made smaller (max-w-[420px]) */}
-          <div className="lg:col-span-7 flex flex-col gap-5 w-full pb-12 lg:pb-20 self-center">
+          <div className="lg:col-span-7 flex flex-col gap-6 w-full pb-2 sm:pb-4 lg:pb-20 self-center">
             
-            {/* Card 1: SIP */}
-            <div className="self-center lg:self-start w-full max-w-[420px] p-4.5 rounded-2xl border border-[#B9D5FF]/60 bg-white/45 backdrop-blur-md shadow-[0_12px_25px_rgba(27,37,89,0.02)] transition-all duration-300 hover:shadow-[0_18px_35px_rgba(27,37,89,0.05)] hover:scale-[1.01] hover:border-[#B9D5FF]/90 cursor-pointer group">
+            {/* Card 1: Systematic Investment Plan (SIP) */}
+            <div className="self-center lg:self-start w-full max-w-[420px] p-6 rounded-2xl border border-[#D2E4FF] bg-[#F4F8FF]/90 backdrop-blur-md shadow-[0_10px_30px_rgba(27,37,89,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(27,37,89,0.06)] hover:border-blue-400 hover:scale-[1.015] cursor-pointer group">
               <div className="flex gap-3.5 items-start mb-2.5">
                 {/* Icon Box */}
                 <div className="w-[40px] h-[40px] rounded-xl bg-[#E8FFEB] border border-[#16A34A]/10 flex items-center justify-center flex-shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105">
@@ -73,8 +73,8 @@ export default function GrowSection() {
               </p>
             </div>
 
-            {/* Card 2: FD */}
-            <div className="self-center lg:self-end w-full max-w-[420px] p-4.5 rounded-2xl border border-blue-100/50 bg-[#F0F7FF]/60 backdrop-blur-md shadow-[0_12px_25px_rgba(27,37,89,0.02)] transition-all duration-300 hover:shadow-[0_18px_35px_rgba(27,37,89,0.05)] hover:scale-[1.01] hover:border-blue-100/90 cursor-pointer group">
+            {/* Card 2: Fixed Deposits (FD) */}
+            <div className="self-center lg:self-end w-full max-w-[420px] p-6 rounded-2xl border border-[#D2E4FF] bg-[#F4F8FF]/90 backdrop-blur-md shadow-[0_10px_30px_rgba(27,37,89,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(27,37,89,0.06)] hover:border-blue-400 hover:scale-[1.015] cursor-pointer group">
               <div className="flex gap-3.5 items-start mb-2.5">
                 {/* Icon Box */}
                 <div className="w-[40px] h-[40px] rounded-xl bg-[#E8FFEB] border border-[#16A34A]/10 flex items-center justify-center flex-shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105">
@@ -104,10 +104,10 @@ export default function GrowSection() {
 
           </div>
 
-          {/* Right Column: iPhone Mockup (span 5 - Shifted slightly up using pb-8 and shadow restored) */}
-          <div className="lg:col-span-5 flex justify-center items-end relative h-auto lg:h-full pb-8 w-full">
+          {/* Right Column: iPhone Mockup (span 5 - Shifted to bottom by removing pb-8) */}
+          <div className="lg:col-span-5 flex justify-center items-end relative h-auto lg:h-full pb-0 w-full">
             <div className="absolute w-[260px] h-[260px] bg-[#DCFEFF]/40 rounded-full blur-3xl pointer-events-none -bottom-10" />
-            <div className="relative w-full max-w-[240px] xl:max-w-[270px] aspect-[9/18.5] drop-shadow-[0_20px_45px_rgba(27,37,89,0.12)] transition-transform duration-500 hover:scale-[1.02] cursor-pointer flex items-end">
+            <div className="relative w-full max-w-[240px] xl:max-w-[270px] aspect-[9/18.5] drop-shadow-[0_20px_45px_rgba(27,37,89,0.12)] transition-transform duration-500 hover:scale-[1.02] cursor-pointer flex items-end -mb-4 sm:-mb-6 lg:mb-0">
               <Image
                 src="/fixed-deposit-mockup.png"
                 alt="Fixed Deposit Phone Mockup"

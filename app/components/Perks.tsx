@@ -65,11 +65,22 @@ export default function Perks() {
   return (
     <section
       id="perks"
-      className="relative py-24 overflow-hidden select-none animate-fade-in"
+      className="relative py-16 sm:py-24 overflow-hidden select-none animate-fade-in"
       style={{
         background: "linear-gradient(135deg, #FCFDFF 0%, #F3F8FD 100%)",
       }}
     >
+      {/* CSS Utility to hide scrollbar */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .scrollbar-none::-webkit-scrollbar {
+              display: none;
+            }
+          `,
+        }}
+      />
+
       {/* Background Decorative Radial Glows */}
       <div className="absolute left-0 top-0 w-[450px] h-[450px] bg-[#E8DCFF]/30 rounded-full blur-3xl pointer-events-none z-0" />
       <div className="absolute right-0 bottom-0 w-[600px] h-[600px] bg-[#003566]/5 rounded-full blur-3xl pointer-events-none z-0" />
@@ -88,24 +99,24 @@ export default function Perks() {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
         {/* Header Section */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16 select-none">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-16 select-none">
           <div className="max-w-2xl text-left">
-            <h2 className="text-4xl md:text-5xl font-[900] text-[#1B2559] tracking-tight leading-[1.15] mb-4">
-              Exclusive Perks Tailored <br className="hidden md:inline" /> For You.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-[900] text-[#1B2559] tracking-tight leading-[1.15] mb-4">
+              Exclusive Perks <br /> Tailored For You.
             </h2>
-            <p className="text-[#555B6E] text-base md:text-[17px] leading-relaxed font-medium opacity-85">
+            <p className="text-[#555B6E] text-sm sm:text-base md:text-[17px] leading-relaxed font-medium opacity-85">
               Get pre-negotiated deals on industry-leading software. Switch between roles to unlock professional software saving collections.
             </p>
           </div>
 
           {/* Toggle Switch */}
           <div className="flex-shrink-0 self-start lg:self-end">
-            <div className="inline-flex p-1 bg-white border border-[#E2E8F0] rounded-2xl shadow-[0_4px_12px_rgba(27,37,89,0.03)]">
+            <div className="inline-flex p-1 bg-white border border-[#E2E8F0] rounded-xl sm:rounded-2xl shadow-[0_4px_12px_rgba(27,37,89,0.03)]">
               <button
                 onClick={() => setActiveRole("freelancer")}
-                className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${
+                className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                   activeRole === "freelancer"
-                    ? "bg-[#1B2559] text-white shadow-[0_4px_10px_rgba(27,37,89,0.15)]"
+                    ? "bg-[#1B2559] text-white shadow-[0_2px_6px_rgba(27,37,89,0.12)] sm:shadow-[0_4px_10px_rgba(27,37,89,0.15)]"
                     : "text-[#555B6E] hover:text-[#1B2559]"
                 }`}
               >
@@ -113,9 +124,9 @@ export default function Perks() {
               </button>
               <button
                 onClick={() => setActiveRole("creator")}
-                className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${
+                className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
                   activeRole === "creator"
-                    ? "bg-[#1B2559] text-white shadow-[0_4px_10px_rgba(27,37,89,0.15)]"
+                    ? "bg-[#1B2559] text-white shadow-[0_2px_6px_rgba(27,37,89,0.12)] sm:shadow-[0_4px_10px_rgba(27,37,89,0.15)]"
                     : "text-[#555B6E] hover:text-[#1B2559]"
                 }`}
               >
@@ -125,15 +136,16 @@ export default function Perks() {
           </div>
         </div>
 
-        {/* Cards Grid */}
+        {/* Cards Grid / Carousel */}
         <div
           key={activeRole}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full animate-fade-in"
+          className="flex overflow-x-auto pb-6 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 w-auto sm:w-full -mx-6 px-6 sm:mx-0 sm:px-0 snap-x snap-mandatory scrollbar-none animate-fade-in"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {activePerks.map((perk) => (
             <div
               key={perk.name}
-              className="group p-6 md:p-8 rounded-[24px] border border-[#E2E8F0]/70 bg-white/70 backdrop-blur-md shadow-[0_12px_30px_rgba(27,37,89,0.015)] transition-all duration-300 hover:shadow-[0_20px_45px_rgba(27,37,89,0.05)] hover:-translate-y-1 hover:border-blue-100/60 flex flex-col justify-between h-full cursor-pointer"
+              className="group p-6 md:p-8 rounded-[24px] border border-[#E2E8F0]/70 bg-white/75 backdrop-blur-md shadow-[0_12px_30px_rgba(27,37,89,0.015)] transition-all duration-300 hover:shadow-[0_20px_45px_rgba(27,37,89,0.05)] hover:-translate-y-1 hover:border-blue-100/60 flex flex-col justify-between h-full cursor-pointer w-[80vw] max-w-[290px] sm:w-auto sm:max-w-none flex-shrink-0 snap-start min-h-[205px]"
             >
               <div>
                 {/* Header: Icon & Titles */}

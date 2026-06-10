@@ -6,6 +6,7 @@ import Freelancers from "./components/Freelancers";
 import Creators from "./components/Creators";
 import GrowSection from "./components/GrowSection";
 import Perks from "./components/Perks";
+import ActionSection from "./components/ActionSection";
 import Footer from "./components/Footer";
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
         <Creators />
         <GrowSection />
         <Perks />
+        <ActionSection />
       </main>
 
       <Footer />

@@ -68,23 +68,53 @@ export default function Freelancers() {
       />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Title & Description at the top on mobile/tablet (hidden on lg, since it's inside the grid on lg) */}
+        <div className="block lg:hidden mb-8 text-left">
+          <h2 className="text-[34px] sm:text-4xl md:text-5xl font-[900] text-[#1B2559] tracking-tight leading-[1.15] mb-4 select-none">
+            Built for Freelancers.
+          </h2>
+          <p className="text-[#555B6E] text-sm sm:text-base md:text-[17px] leading-relaxed font-medium opacity-80 select-none max-w-2xl">
+            Ditch the billing tools, cash trackers, and banking apps. Paylio brings everything together so you can focus on building your client list and doing great work.
+          </p>
+        </div>
+
+        {/* The main responsive grid layout */}
+        <div className="grid grid-cols-12 gap-6 md:gap-8 lg:gap-8 items-start">
           
-          {/* Column 1: Copy (Left span 5) */}
-          <div className="lg:col-span-5 text-left flex flex-col justify-center">
-            <h2 className="text-4xl md:text-5xl font-[900] text-[#1B2559] tracking-tight leading-[1.15] mb-6 select-none">
-              Built for Freelancers.
-            </h2>
-            <p className="text-[#555B6E] text-base md:text-[17px] leading-relaxed font-medium opacity-80 mb-8 max-w-md select-none">
-              Ditch the billing tools, cash trackers, and banking apps. Paylio brings everything together so you can focus on building your client list and doing great work.
-            </p>
+          {/* Left Block on mobile/tablet: mockup + points list. On desktop, this is the Copy column only */}
+          <div className="col-span-7 lg:col-span-5 flex flex-col justify-start text-left">
+            {/* Desktop-only Title & Description */}
+            <div className="hidden lg:block">
+              <h2 className="text-4xl md:text-5xl font-[900] text-[#1B2559] tracking-tight leading-[1.15] mb-6 select-none">
+                Built for Freelancers.
+              </h2>
+              <p className="text-[#555B6E] text-base md:text-[17px] leading-relaxed font-medium opacity-80 mb-8 max-w-md select-none">
+                Ditch the billing tools, cash trackers, and banking apps. Paylio brings everything together so you can focus on building your client list and doing great work.
+              </p>
+            </div>
+
+            {/* Mobile-only Mockup (inside the left column) */}
+            <div className="block lg:hidden flex justify-start items-center relative pb-6">
+              <div className="absolute w-[160px] h-[160px] bg-[#DCFEFF]/40 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative w-full max-w-[130px] sm:max-w-[160px] aspect-[9/18.5] drop-shadow-[0_15px_30px_rgba(27,37,89,0.12)] cursor-pointer animate-float-1">
+                <Image
+                  src="/freelancer-mockup.png"
+                  alt="Freelancers Phone Mockup"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+                <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-[85%] h-4 bg-slate-950/10 rounded-full blur-lg pointer-events-none" />
+              </div>
+            </div>
             
-            <ul className="space-y-4 select-none">
+            {/* Points checklist list (Both mobile and desktop, but font size scales) */}
+            <ul className="space-y-3 sm:space-y-4 select-none">
               {points.map((point) => (
-                <li key={point} className="flex items-center gap-3.5">
+                <li key={point} className="flex items-start gap-2.5 sm:gap-3.5">
                   {/* Grass Green Checkmark SVG */}
                   <svg
-                    className="w-5.5 h-5.5 text-[#16A34A] flex-shrink-0"
+                    className="w-4.5 h-4.5 sm:w-5.5 sm:h-5.5 text-[#16A34A] flex-shrink-0 mt-0.5"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2.5"
@@ -97,7 +127,7 @@ export default function Freelancers() {
                       d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                   </svg>
-                  <span className="text-[#555B6E] font-medium text-[16px] xl:text-[17px]">
+                  <span className="text-[#555B6E] font-medium text-[11px] sm:text-sm lg:text-[16px] xl:text-[17px] leading-snug">
                     {point}
                   </span>
                 </li>
@@ -105,10 +135,10 @@ export default function Freelancers() {
             </ul>
           </div>
 
-          {/* Column 2: iPhone Mockup (Middle span 3 - Made very small) */}
-          <div className="lg:col-span-3 flex justify-center items-center relative py-6">
+          {/* Desktop-only Mockup (Middle Column) */}
+          <div className="hidden lg:flex lg:col-span-3 justify-center items-center relative py-6">
             <div className="absolute w-[240px] h-[240px] bg-[#DCFEFF]/40 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative w-full max-w-[190px] xl:max-w-[210px] aspect-[9/18.5] drop-shadow-[0_25px_50px_rgba(27,37,89,0.15)] transition-transform duration-500 hover:scale-[1.02] cursor-pointer">
+            <div className="relative w-full max-w-[190px] xl:max-w-[210px] aspect-[9/18.5] drop-shadow-[0_25px_50px_rgba(27,37,89,0.15)] transition-transform duration-500 hover:scale-[1.02] cursor-pointer animate-float-1">
               <Image
                 src="/freelancer-mockup.png"
                 alt="Freelancers Phone Mockup"
@@ -116,26 +146,25 @@ export default function Freelancers() {
                 className="object-contain"
                 priority
               />
-              {/* Floor Shadow matching figma mockup spacing */}
               <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[85%] h-5 bg-slate-950/10 rounded-full blur-lg pointer-events-none" />
             </div>
           </div>
 
-          {/* Column 3: Vertical Scrolling Marquee (Right span 4 - Made longer and wider) */}
-          <div className="lg:col-span-4 h-[400px] md:h-[500px] lg:h-[600px] relative overflow-hidden flex justify-center items-center">
+          {/* Right Column: Vertical Scrolling Marquee (Both mobile and desktop) */}
+          <div className="col-span-5 lg:col-span-4 h-[440px] sm:h-[540px] md:h-[580px] lg:h-[600px] relative overflow-hidden flex justify-center items-center">
             
             {/* Top Fade Gradient Overlay */}
-            <div className="absolute top-0 left-0 w-full h-16 bg-gradient-to-b from-[#E9F1FF] to-transparent z-20 pointer-events-none" />
+            <div className="absolute top-0 left-0 w-full h-10 sm:h-16 bg-gradient-to-b from-[#E9F1FF] to-transparent z-20 pointer-events-none" />
             
             {/* Bottom Fade Gradient Overlay */}
-            <div className="absolute bottom-0 left-0 w-full h-16 bg-gradient-to-t from-[#E9F1FF] to-transparent z-20 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-full h-10 sm:h-16 bg-gradient-to-t from-[#E9F1FF] to-transparent z-20 pointer-events-none" />
 
             {/* Scrolling track wrapper */}
-            <div className="w-full max-w-[260px] xl:max-w-[280px] h-full flex flex-col justify-start">
+            <div className="w-full max-w-[220px] sm:max-w-[260px] xl:max-w-[280px] h-full flex flex-col justify-start">
               <div className="flex flex-col animate-marquee-y">
                 
                 {/* List 1 */}
-                <div className="flex flex-col gap-6 mb-6">
+                <div className="flex flex-col gap-4 sm:gap-6 mb-4 sm:mb-6">
                   {freelancers.map((src, index) => (
                     <div
                       key={`list1-${index}`}
@@ -151,7 +180,7 @@ export default function Freelancers() {
                 </div>
 
                 {/* List 2 (Duplicate for infinite seamless loop) */}
-                <div className="flex flex-col gap-6 mb-6">
+                <div className="flex flex-col gap-4 sm:gap-6 mb-4 sm:mb-6">
                   {freelancers.map((src, index) => (
                     <div
                       key={`list2-${index}`}

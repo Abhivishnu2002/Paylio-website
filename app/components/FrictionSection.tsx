@@ -1,10 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function FrictionSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [scale, setScale] = useState(1);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (!wrapperRef.current) return;
+      const width = wrapperRef.current.offsetWidth;
+      // Design base width is 1000px
+      const newScale = Math.min(1, width / 1000);
+      setScale(newScale);
+    };
+
+    window.addEventListener("resize", handleResize);
+    handleResize();
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const apps = [
     {
@@ -107,12 +124,16 @@ export default function FrictionSection() {
         </div>
 
         {/* Layout Area */}
-        <div className="relative w-full max-w-[1000px] mx-auto">
-          
-          {/* Desktop Flow Layout (lg screens and up) */}
-          <div className="hidden lg:block relative w-full h-[544px]">
+        <div ref={wrapperRef} className="relative w-full overflow-hidden mx-auto" style={{ height: `${544 * scale}px` }}>
+          <div
+            className="absolute left-1/2 -translate-x-1/2 w-[1000px] h-[544px] select-none"
+            style={{
+              transform: `scale(${scale})`,
+              transformOrigin: "top center",
+            }}
+          >
             {/* Left side items container */}
-            <div className="absolute left-[2%] top-0 w-[26%] h-full flex flex-col justify-between py-[30px] z-20">
+            <div className="absolute left-[2%] top-0 w-[28%] h-full flex flex-col justify-between py-[30px] z-20">
               {apps.map((app, index) => {
                 const isHovered = hoveredIndex === index;
                 return (
@@ -120,26 +141,26 @@ export default function FrictionSection() {
                     key={app.title}
                     onMouseEnter={() => setHoveredIndex(index)}
                     onMouseLeave={() => setHoveredIndex(null)}
-                    className={`flex items-center gap-4 transition-all duration-300 w-full h-[64px] cursor-pointer group
+                    className={`flex items-center gap-4 transition-all duration-300 w-full h-[76px] lg:h-[64px] cursor-pointer group
                       ${isHovered ? "translate-x-2.5" : ""}
                     `}
                   >
                     {/* Dark Blue Icon Container */}
-                    <div className="w-[52px] h-[52px] rounded-xl bg-[#1B2559] flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                    <div className="w-[64px] lg:w-[52px] h-[64px] lg:h-[52px] rounded-xl bg-[#1B2559] flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105">
                       <Image
                         src={app.icon}
                         alt={`${app.title} icon`}
-                        width={24}
-                        height={24}
-                        className="w-6 h-6 object-contain"
+                        width={28}
+                        height={28}
+                        className="w-7 lg:w-6 h-7 lg:h-6 object-contain"
                       />
                     </div>
                     {/* Label Column */}
                     <div className="flex flex-col text-left leading-tight min-w-0">
-                      <span className="text-[17px] font-[900] text-[#1B2559] tracking-tight transition-colors duration-300 group-hover:text-[#2563EB] truncate">
+                      <span className="text-[26px] lg:text-[17px] font-[900] text-[#1B2559] tracking-tight transition-colors duration-300 group-hover:text-[#2563EB] truncate">
                         {app.title}
                       </span>
-                      <span className="text-[13px] text-[#555B6E] font-extrabold mt-0.5 opacity-60 truncate">
+                      <span className="text-[19px] lg:text-[13px] text-[#555B6E] font-extrabold mt-0.5 opacity-60 truncate">
                         {app.desc}
                       </span>
                     </div>
@@ -231,11 +252,11 @@ export default function FrictionSection() {
             </svg>
 
             {/* Right side Paylio Card Container - Individual absolute placement to guarantee vertical centering of the image with the arrow pointer */}
-            <div className="absolute right-[4%] top-[132px] w-[17%] text-center select-none z-20">
-              <span className="text-[18px] font-[900] text-[#1B2559] block tracking-tight truncate">
+            <div className="absolute right-[3%] top-[132px] w-[19%] text-center select-none z-20">
+              <span className="text-[28px] lg:text-[18px] font-[900] text-[#1B2559] block tracking-tight truncate">
                 Paylio App
               </span>
-              <span className="text-[12px] text-[#555B6E] font-extrabold opacity-60 block mt-0.5 truncate">
+              <span className="text-[18px] lg:text-[12px] text-[#555B6E] font-extrabold opacity-60 block mt-0.5 truncate">
                 All in one app
               </span>
             </div>
@@ -249,102 +270,6 @@ export default function FrictionSection() {
               />
             </div>
           </div>
-
-          {/* Mobile/Tablet Flow Layout (below lg screens) */}
-          <div className="lg:hidden flex flex-col items-center gap-8 w-full max-w-md mx-auto">
-            {/* Apps List */}
-            <div className="flex flex-col gap-5 w-full">
-              {apps.map((app) => (
-                <div
-                  key={app.title}
-                  className="flex items-center gap-4 w-full"
-                >
-                  <div className="w-[52px] h-[52px] rounded-xl bg-[#1B2559] flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <Image
-                      src={app.icon}
-                      alt={`${app.title} icon`}
-                      width={24}
-                      height={24}
-                      className="w-6 h-6 object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-col text-left leading-tight">
-                    <span className="text-[16px] font-[900] text-[#1B2559] tracking-tight">
-                      {app.title}
-                    </span>
-                    <span className="text-xs text-[#555B6E] font-bold mt-0.5 opacity-60">
-                      {app.desc}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Glowing Vertical Connector Line */}
-            <div className="relative w-full h-20 flex justify-center items-center">
-              <svg
-                className="w-10 h-full overflow-visible"
-                viewBox="0 0 40 80"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M 20 0 L 20 72"
-                  stroke="#1B2559"
-                  strokeWidth={2.5}
-                  strokeOpacity={0.75}
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M 20 0 L 20 72"
-                  stroke="url(#mobile-glow-gradient)"
-                  strokeWidth={3.5}
-                  strokeLinecap="round"
-                  className="glow-line"
-                  style={{
-                    filter: "drop-shadow(0 0 4px #00E5FF)",
-                  }}
-                />
-                <path
-                  d="M 12 62 L 20 72 L 28 62"
-                  fill="none"
-                  stroke="#1B2559"
-                  strokeWidth={3}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <defs>
-                  <linearGradient id="mobile-glow-gradient" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="20" y2="72">
-                    <stop offset="0%" stopColor="#1B2559" stopOpacity="0.1" />
-                    <stop offset="50%" stopColor="#00E5FF" />
-                    <stop offset="100%" stopColor="#2563EB" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-
-            {/* Paylio App target */}
-            <div className="flex flex-col items-center">
-              <div className="text-center mb-4 select-none">
-                <span className="text-lg font-black text-[#1B2559] block">
-                  Paylio App
-                </span>
-                <span className="text-xs text-[#555B6E] font-bold opacity-60 block mt-0.5">
-                  All in one app
-                </span>
-              </div>
-              <div className="w-[130px] h-[130px] relative active:scale-95 transition-transform duration-300 select-none">
-                <Image
-                  src="/paylio-block.png"
-                  alt="Paylio App Block"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>

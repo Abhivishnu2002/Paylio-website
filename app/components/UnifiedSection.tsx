@@ -103,12 +103,12 @@ export default function UnifiedSection() {
     >
       
       {/* Responsive Sticky scroll container */}
-      <div className="h-[300vh] w-full relative">
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-6 sm:py-8 md:py-10 lg:py-12 overflow-hidden">
+      <div className="h-[130vh] lg:h-[300vh] w-full relative">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-20 sm:pt-24 lg:pt-12 pb-4 sm:pb-8 md:pb-10 lg:pb-12 overflow-hidden">
           
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mt-12 sm:mt-16 md:mt-8 lg:mt-10 mb-4 md:mb-6 select-none flex-shrink-0 px-6">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-[900] text-[#1B2559] tracking-tight leading-tight mb-2 md:mb-3">
+          <div className="text-center max-w-3xl mx-auto mt-0 lg:mt-6 mb-6 sm:mb-8 lg:mb-12 select-none flex-shrink-0 px-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-[900] text-[#1B2559] tracking-tight leading-tight mb-2">
               Unmatched power, beautifully unified.
             </h2>
             <p className="text-[#555B6E] text-xs sm:text-sm lg:text-base leading-relaxed font-medium opacity-80 max-w-2xl mx-auto">
@@ -116,27 +116,33 @@ export default function UnifiedSection() {
             </p>
           </div>
 
-          {/* Sticky Visual Content Grid */}
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 flex-grow flex flex-col md:grid md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-center justify-center w-full min-h-0 relative">
+          {/* Sticky Visual Content Grid (Desktop Layout: lg and above) */}
+          <div className="hidden lg:grid max-w-7xl mx-auto px-6 lg:px-12 flex-grow grid-cols-12 gap-6 lg:gap-12 items-center justify-center w-full min-h-0 relative">
             
             {/* Column 1: Overlapping Phone Mockups */}
-            <div className="col-span-1 md:col-span-1 lg:col-span-5 relative w-full h-[30vh] min-h-[180px] md:h-full flex items-center justify-center lg:justify-start flex-shrink-0 min-h-0">
-              <div className="absolute w-[200px] h-[200px] lg:w-[340px] lg:h-[340px] bg-[#DCFEFF]/50 rounded-full blur-3xl pointer-events-none left-1/2 -translate-x-1/2 lg:left-0 lg:-translate-x-0" />
+            <div className="col-span-5 relative h-full flex items-center justify-start flex-shrink-0 min-h-0">
+              <div className="absolute w-[340px] h-[340px] bg-[#DCFEFF]/50 rounded-full blur-3xl pointer-events-none left-0" />
               
               {sections.map((sec, idx) => {
                 const isActive = activeIndex === idx;
+                const rotateYAngle = idx < activeIndex ? 180 : idx > activeIndex ? -180 : 0;
+                const scaleValue = isActive ? 1 : 0.8;
+                const opacityValue = isActive ? 1 : 0;
+
                 return (
                   <div
                     key={sec.mockup}
-                    className={`absolute transition-all duration-700 ease-out flex items-center justify-center lg:justify-start w-full h-full
-                      ${
-                        isActive
-                          ? "opacity-100 -translate-y-2 lg:-translate-y-4 scale-100 rotate-0 z-10"
-                          : "opacity-0 translate-y-4 lg:translate-y-8 scale-95 -rotate-2 pointer-events-none z-0"
-                      }
-                    `}
+                    className="absolute flex items-center justify-start w-full h-full transition-all duration-[950ms] ease-in-out"
+                    style={{
+                      transform: `perspective(1200px) rotateY(${rotateYAngle}deg) scale(${scaleValue})`,
+                      opacity: opacityValue,
+                      zIndex: isActive ? 10 : 0,
+                      pointerEvents: isActive ? "auto" : "none",
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                    }}
                   >
-                    <div className="relative w-[22vh] max-w-[120px] sm:max-w-[140px] md:w-[32vh] md:max-w-[220px] lg:w-[42vh] lg:max-w-[280px] xl:max-w-[310px] aspect-[9/18.5] drop-shadow-[0_20px_40px_rgba(27,37,89,0.12)] transition-transform duration-700 hover:scale-[1.02] cursor-pointer">
+                    <div className="relative w-[42vh] max-w-[280px] xl:max-w-[310px] aspect-[9/18.5] drop-shadow-[0_20px_40px_rgba(27,37,89,0.12)] transition-transform duration-700 hover:scale-[1.02] cursor-pointer">
                       <Image
                         src={sec.mockup}
                         alt={`${sec.label} Phone Mockup`}
@@ -153,13 +159,13 @@ export default function UnifiedSection() {
             </div>
 
             {/* Column 2: Sticky Content details */}
-            <div className="col-span-1 md:col-span-1 lg:col-span-5 relative w-full h-[220px] md:h-full flex items-center justify-center lg:justify-start pl-0 md:pl-4 flex-shrink-0 min-h-0">
+            <div className="col-span-5 relative h-full flex items-center justify-start pl-4 flex-shrink-0 min-h-0">
               {sections.map((sec, idx) => {
                 const isActive = activeIndex === idx;
                 return (
                   <div
                     key={sec.label}
-                    className={`absolute w-full max-w-[420px] text-center md:text-left transition-all duration-700 ease-out flex flex-col items-center md:items-start
+                    className={`absolute w-full max-w-[420px] text-left transition-all duration-700 ease-out flex flex-col items-start
                       ${
                         isActive
                           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto z-10"
@@ -203,7 +209,7 @@ export default function UnifiedSection() {
             </div>
 
             {/* Column 3: Scroll progress bar UI matching Figma dot alignment */}
-            <div className="hidden lg:flex lg:col-span-2 justify-end pr-4 items-center h-full">
+            <div className="lg:col-span-2 justify-end pr-4 items-center h-full flex">
               <div className="relative flex flex-col justify-between h-[280px] select-none w-[140px] xl:w-[160px]">
                 {/* Dashed vertical progress track - Spans precisely from first bullet center to third bullet center */}
                 <div className="absolute left-[10px] top-[24px] h-[232px] w-0.5 border-l-2 border-dashed border-slate-300/80 z-0" />
@@ -253,6 +259,110 @@ export default function UnifiedSection() {
               </div>
             </div>
 
+          </div>
+
+          {/* Sticky Visual Content Grid (Mobile / Tablet Layout: under lg screens) */}
+          <div className="lg:hidden flex-grow relative w-full px-6 min-h-0">
+            {sections.map((sec, idx) => {
+              const isActive = activeIndex === idx;
+              return (
+                <div
+                  key={sec.label}
+                  className={`absolute top-6 sm:top-10 inset-x-6 transition-all duration-700 ease-out flex flex-col justify-start
+                    ${
+                      isActive
+                        ? "opacity-100 translate-y-0 scale-100 pointer-events-auto z-10"
+                        : "opacity-0 translate-y-4 scale-98 pointer-events-none z-0"
+                    }
+                  `}
+                >
+                  {/* Horizontally Centered active indicator pill */}
+                  <div className="flex justify-center w-full select-none mb-12 sm:mb-16">
+                    <div className="bg-[#1B2559] text-white px-4 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold whitespace-nowrap shadow-sm">
+                      {sec.label}
+                    </div>
+                  </div>
+
+                  {/* Section copy title */}
+                  <h3 className="text-xl sm:text-2xl font-[900] text-[#1B2559] text-left tracking-tight leading-tight mb-4">
+                    {sec.title}
+                  </h3>
+                  {/* Section copy desc */}
+                  <p className="text-[#555B6E] text-xs sm:text-sm text-left leading-relaxed mb-14 sm:mb-20 font-medium opacity-80 max-w-xl">
+                    {sec.desc}
+                  </p>
+
+                  {/* Mockup and points row side-by-side */}
+                  <div className="flex items-center gap-6 sm:gap-10 w-full">
+                    {/* Left Column: Mockup container */}
+                    <div className="flex-shrink-0 w-[130px] sm:w-[170px] h-[266px] sm:h-[348px] relative">
+                      <div className="relative w-full h-full">
+                        {sections.map((mSec, mIdx) => {
+                          const isMActive = activeIndex === mIdx;
+                          const mRotateYAngle = mIdx < activeIndex ? 180 : mIdx > activeIndex ? -180 : 0;
+                          const mScaleValue = isMActive ? 1 : 0.8;
+                          const mOpacityValue = isMActive ? 1 : 0;
+
+                          return (
+                            <div
+                              key={mSec.mockup}
+                              className="absolute inset-0 transition-all duration-[950ms] ease-in-out"
+                              style={{
+                                transform: `perspective(1000px) rotateY(${mRotateYAngle}deg) scale(${mScaleValue})`,
+                                opacity: mOpacityValue,
+                                zIndex: isMActive ? 10 : 0,
+                                pointerEvents: isMActive ? "auto" : "none",
+                                backfaceVisibility: "hidden",
+                                WebkitBackfaceVisibility: "hidden",
+                              }}
+                            >
+                              <div className="relative w-full h-full">
+                                <Image
+                                  src={mSec.mockup}
+                                  alt={`${mSec.label} Phone Mockup`}
+                                  fill
+                                  className="object-contain"
+                                  priority={mIdx === 0}
+                                />
+                                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[85%] h-3 bg-slate-950/10 rounded-full blur-md pointer-events-none" />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Right Column: Points checklist */}
+                    <div className="flex-grow flex flex-col justify-center">
+                      <ul className="space-y-3.5 sm:space-y-4 text-left">
+                        {sec.points.map((point) => (
+                          <li key={point} className="flex items-center gap-2 sm:gap-3">
+                            <svg
+                              className="w-4 h-4 sm:w-5 sm:h-5 text-[#16A34A] flex-shrink-0"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              viewBox="0 0 24 24"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                              />
+                            </svg>
+                            <span className="text-[#555B6E] font-medium text-[11px] sm:text-sm leading-snug">
+                              {point}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                </div>
+              );
+            })}
           </div>
 
         </div>
