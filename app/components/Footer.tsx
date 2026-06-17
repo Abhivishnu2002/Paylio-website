@@ -16,19 +16,20 @@ const NAV_COLUMNS = [
   {
     heading: "Company",
     links: [
-      { label: "About Us",        href: "#" },
+      { label: "About Us",        href: "/about" },
       { label: "Careers",         href: "#" },
       { label: "Blog",            href: "#" },
-      { label: "Contact Support", href: "#" },
+      { label: "FAQs",            href: "/faq" },
+      { label: "Contact Support", href: "/contact" },
     ],
   },
   {
     heading: "Legal",
     links: [
-      { label: "Privacy Policy",   href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Refund Policy",    href: "#" },
-      { label: "Cookie Policy",    href: "#" },
+      { label: "Privacy Policy",   href: "/privacy-policy" },
+      { label: "Terms of Service", href: "/terms-and-conditions" },
+      { label: "Refund Policy",    href: "/faq" },
+      { label: "Cookie Policy",    href: "/cookie-policy" },
     ],
   },
 ];
@@ -179,7 +180,7 @@ export default function Footer() {
                 <ul className="flex flex-col gap-3">
                   {links.map(({ label, href }) => (
                     <li key={label}>
-                      <a
+                      <Link
                         href={href}
                         className="text-[13px] transition-colors duration-150"
                         style={{ color: C.muted }}
@@ -187,7 +188,7 @@ export default function Footer() {
                         onMouseLeave={e => (e.currentTarget.style.color = C.muted)}
                       >
                         {label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -212,17 +213,21 @@ export default function Footer() {
 
           {/* Legal links with pipe separators */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            {["Privacy Policy", "Terms of Service", "Refund Policy"].map((item, i, arr) => (
-              <span key={item} className="flex items-center gap-4">
-                <a
-                  href="#"
+            {[
+              { label: "Privacy Policy", href: "/privacy-policy" },
+              { label: "Terms of Service", href: "/terms-and-conditions" },
+              { label: "Refund Policy", href: "/faq" },
+            ].map((item, i, arr) => (
+              <span key={item.label} className="flex items-center gap-4">
+                <Link
+                  href={item.href}
                   className="text-[12px] transition-colors duration-150"
                   style={{ color: C.muted }}
                   onMouseEnter={e => (e.currentTarget.style.color = "#ffffff")}
                   onMouseLeave={e => (e.currentTarget.style.color = C.muted)}
                 >
-                  {item}
-                </a>
+                  {item.label}
+                </Link>
                 {i < arr.length - 1 && (
                   <span style={{ color: C.divider }}>|</span>
                 )}
